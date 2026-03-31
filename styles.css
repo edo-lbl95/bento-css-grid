@@ -1,0 +1,302 @@
+:root {
+    --purple-light: hsl(254, 88%, 90%);
+    --purple-primary: hsl(256, 67%, 59%);
+    --yellow-light: hsl(31, 66%, 93%);
+    --yellow-primary: hsl(39, 100%, 71%);
+    --white: hsl(0, 0%, 100%);
+    --black: hsl(0, 0%, 7%);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: hsl(from var(--black) h s l / 0.05);
+}
+
+.grid-container {
+    display: grid;
+    width: 90%;
+    gap: 1rem;
+    margin: 1rem auto;
+    max-width: 400px;
+}
+
+.card {
+    border-radius: 15px;
+    padding: 1rem;
+}
+
+img {
+    width: 80%;
+    max-width: 300px;
+}
+
+/*Typography*/
+
+.xxlrg {
+    font-size: 3rem;
+    line-height: 0;
+    font-weight: 500;
+    margin: 2rem 0;
+}
+
+.xlrg {
+    font-size: 2.25rem;
+    letter-spacing: -2px;
+}
+
+.lrg {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.75rem;
+    letter-spacing: -2px;
+}
+
+.reg {
+    font-size: 1.25rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: -0.75px;
+}
+
+.sml {
+    font-size: 1rem;
+}
+
+.yellow {
+    color: var(--yellow-primary);
+}
+
+.purple {
+    color: var(--purple-primary);
+}
+
+.ital {
+    font-style: italic;
+}
+
+/*Card Styles*/
+
+.rating, .followers {
+    background-color: var(--purple-primary);
+    color: var(--white);
+    text-align: center;
+}
+
+.platforms {
+    background-color: var(--white);
+}
+
+.platforms > img {
+    width: 100%;
+}
+
+.posting {
+    background-color: var(--yellow-primary);
+    padding: 0 1rem;
+    overflow: hidden;
+    height: 95%;
+}
+
+.posting > img {
+    transform: translateY(1rem);
+}
+
+.schedule {
+    background-color: var(--purple-light);
+    text-align: center;
+}
+
+.schedule > img {
+    margin: 1rem 0 auto;
+    width: 90%;
+}
+
+.growth {
+    background-color: var(--white);
+}
+
+.create {
+    background-color: var(--yellow-light);
+}
+
+.create > img {
+    width: 60%;
+}
+
+.content {
+    background-color: var(--yellow-primary);
+
+}
+
+/*Attribution*/
+
+.attribution {
+    background-color: var(--black);
+    color: var(--white);
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.attribution > a {
+    text-decoration: none;
+    font-style: italic;
+    color: var(--white);
+    text-align: center;
+}
+
+@media (min-width: 600px) {
+
+    .grid-container {
+        max-width: 600px;
+        width: 90%;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+    }
+
+    .rating {
+        grid-column: span 2 / span 2;
+    }
+
+    .platforms {
+        grid-row-start: 2;
+    }
+
+    .posting {
+        grid-row-start: 2;
+    }
+
+    .create {
+        grid-column: span 2 / span 2;
+    }
+
+    .create > img {
+        width: 30%;
+    }
+
+    .schedule {
+        grid-row: span 3 / span 3;
+        grid-row-start: 4;
+        overflow: hidden;
+    }
+
+    .schedule > img {
+        transform: scale(1.5) translateX(3rem);
+        margin: 6.5rem 1rem;
+    }
+
+    .growth {
+        grid-row-start: 4;
+    }
+
+    .content {
+        grid-row: span 2 / span 2;
+        grid-column-start: 2;
+        grid-row-start: 5;
+    }
+
+    .followers {
+        grid-column: span 2 / span 2;
+        grid-row-start: 7;
+    }
+
+    .followers > img {
+        width: 40%;
+    }
+}
+
+@media (min-width: 1000px) {
+
+    body {
+        margin: 0;
+    }
+
+    .grid-container {
+        margin: 5vh auto;
+        max-width: 1000px;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: 
+        'create rating rating schedule'
+        'create rating rating schedule'
+        'create platforms posting schedule'
+        'ai platforms posting schedule'
+        'ai growth followers followers'
+        'ai growth followers followers'
+        ;
+    }
+
+    .create {
+        grid-area: create;
+    }
+
+    .create > img {
+        width: 90%;
+    }
+
+    .content {
+        grid-area: ai;
+    }
+
+    .rating {
+        grid-area: rating;
+    }
+
+    .platforms {
+        grid-area: platforms;
+        overflow: hidden;
+    }
+
+    .platforms > img {
+        transform: scale(1.5) translateX(1.5rem);
+        margin: 2.5vh 1vh;
+    }
+
+    .growth {
+        grid-area: growth;
+    }
+
+    .schedule {
+        grid-area: schedule;
+    }
+
+    .schedule > img {
+        transform: scale(1.5) translateX(2rem);
+        margin: 4rem 1rem;
+    }
+
+    .followers {
+        grid-area: followers;
+        display: flex;
+    }
+
+    .followers > img {
+        flex: 1;
+        max-width: 50%;
+    }
+
+    .followers > .lrg {
+        flex: 1;
+    }
+
+    .posting {
+        grid-area: posting;
+    }
+
+    .reg {
+        font-size: 1.5rem;
+    }
+
+    .lrg {
+        font-size: 2.25rem;
+    }
+
+    .xlrg {
+        font-size: 3rem;
+        margin-bottom: 0;
+    }
+
+}
